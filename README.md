@@ -2,26 +2,35 @@
 
 ## Propósito
 
-Investigaré la arquitectura orientada a eventos (EDA) en el sistema Event Delivery de Spotify mediante Google Cloud Pub/Sub. Analizaré sus decisiones, beneficios y desafíos, y evaluaré qué podría aplicar al sistema de reservas de laboratorios CLAB.
+Analizo la arquitectura orientada a eventos (EDA) en el sistema Event Delivery de Spotify mediante Google Cloud Pub/Sub y evalúo qué decisiones podría aplicar al sistema de reservas de laboratorios CLAB.
 
-## Estado
+Distingo el diseño documentado en 2019 de sus evoluciones publicadas en 2021 y 2024. Incluyo mi experiencia como usuario, evidencias de lectura anotada y la declaración de uso de inteligencia artificial.
 
-En esta versión establezco la base del repositorio. Todavía no incluyo el análisis, las referencias verificadas, la captura anotada ni el PDF compilado.
+## Archivos
 
-## Organización prevista
+- [`analisis.tex`](analisis.tex): documento principal.
+- [`referencias.bib`](referencias.bib): tres publicaciones oficiales y dos referencias académicas con DOI, en formato IEEE mediante `biblatex`.
+- [`analisis.pdf`](analisis.pdf): documento compilado, con carátula, una página de análisis y una página de referencias.
+- [`capturas/cap1-endsong-event.png`](capturas/cap1-endsong-event.png): mi captura anotada sobre `EndSong`, incorporada al análisis.
+- [`capturas/cap2-isolation-per-event-type.png`](capturas/cap2-isolation-per-event-type.png): mi captura anotada sobre aislamiento por tipo.
+- [`capturas/cap3-publishing-to-cloud-pubsub.png`](capturas/cap3-publishing-to-cloud-pubsub.png): mi captura anotada sobre publicación en Pub/Sub.
 
-Prepararé los siguientes archivos:
+Las capturas contienen fragmentos del artículo de Bartosz Janota y Robert Stephenson, «Spotify’s Event Delivery – Life in the Cloud», Spotify Engineering, 12 de noviembre de 2019: https://engineering.atspotify.com/2019/11/spotifys-event-delivery-life-in-the-cloud. Las anotaciones son mías; no presento el texto ni los diagramas de Spotify como propios.
 
-- `analisis.tex`: documento principal del análisis.
-- `referencias.bib`: bibliografía para `biblatex`.
-- `capturas/fuente_principal_anotada.png`: evidencia de mi lectura de la fuente principal.
-- `analisis.pdf`: documento compilado.
+## Requisitos de compilación
 
-Incluiré en el documento mi ejemplo de primera mano y la declaración de uso de inteligencia artificial.
+Utilizo **pdfLaTeX** como compilador y **Biber** como procesador bibliográfico, con una distribución TeX que incluya:
 
-## Compilación prevista
+- La clase `article`.
+- `inputenc`, `fontenc`, `babel` con soporte para español y `geometry`.
+- `lmodern`, `microtype`, `graphicx` y `csquotes`.
+- `biblatex`, el estilo `biblatex-ieee` y `hyperref`.
 
-Utilizaré pdfLaTeX y Biber. Cuando incorpore `analisis.tex` y sus dependencias, ejecutaré desde la raíz:
+Mantengo `referencias.bib` junto a `analisis.tex` y conservo la ruta `capturas/`. Necesito las herramientas `pdflatex` y `biber` disponibles en el entorno.
+
+## Compilación
+
+Desde la raíz del repositorio ejecuto, en este orden:
 
 ```sh
 pdflatex analisis.tex
@@ -30,8 +39,10 @@ pdflatex analisis.tex
 pdflatex analisis.tex
 ```
 
-Necesitaré una distribución TeX con pdfLaTeX, Biber, `biblatex` y el estilo `biblatex-ieee`. Precisaré los demás paquetes cuando prepare el documento.
+En Overleaf selecciono **pdfLaTeX** y configuro **`analisis.tex` como archivo principal**. Mantengo la configuración `backend=biber` del documento; no sustituyo Biber por BibTeX.
 
-En Overleaf seleccionaré pdfLaTeX y `analisis.tex` como archivo principal.
+## Validación y límites
 
-Todavía no he comprobado la compilación: en esta versión no incorporo los archivos LaTeX.
+La compilación local con la secuencia indicada produjo tres páginas: carátula, análisis y referencias. Incluyo una captura y la declaración de IA dentro de la página de análisis, sin depender de anexos adicionales.
+
+Presento una investigación documental, no una ejecución experimental de Spotify ni una implementación de EDA en CLAB. Las cifras citadas corresponden a las fechas de sus fuentes; no las atribuyo a mediciones propias ni supongo que describan toda la arquitectura actual de Spotify.
