@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\DefineBibliographyStrings{spanish}{artno={art\adddot\ n\adddot}}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\apartado}[1]{\par\smallskip\textbf{#1}\par}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large Universidad Técnica Estatal de Quevedo\par}
+{\large Facultad de Ciencias de la Computación\par}
+{\large Ingeniería de Software\par}
+\vspace{2cm}
+{\Large\bfseries FORM-IC-01\par}
+\vspace{0.5cm}
+{\LARGE\bfseries Arquitectura orientada a eventos en el sistema Event Delivery de Spotify mediante Google Cloud Pub/Sub\par}
+\vspace{2cm}
+{\large Investigación individual\par}
+\vspace{1cm}
+{\large Roger Steven García Sangoquiza\par}
+{\large Séptimo semestre\par}
+\vspace{0.7cm}
+{\large Aplicaciones Distribuidas --- Paralelo A\par}
+\vfill
+\url{https://github.com/Esteiben/FORM-IC-01}\par
+\vspace{1cm}
+Quevedo, Ecuador\par
+28 de noviembre de 2026
+\end{titlepage}
+
+\setcounter{page}{1}
+{\large\bfseries Mi análisis de Event Delivery de Spotify}
+
+\apartado{1. Caso y escala}
+Analizo la infraestructura de entrega de eventos descrita por Spotify en 2019, no toda su arquitectura actual. Identifico EDA porque Event Service publica en Google Cloud Pub/Sub y cada tipo de evento dispone de un tema, un proceso ETL y un destino propios. En el primer trimestre de 2019 se registraron picos superiores a ocho millones de eventos por segundo, más de 500 tipos y más de 350 TB diarios de datos crudos \cite{spotify2019}. Como evolución posterior, distingo la cifra de 2024: más de un billón ($10^{12}$) de eventos diarios y más de 1800 tipos \cite{spotify2024}.
+
+\apartado{2. Motivos y situación anterior}
+No interpreto el cambio como un paso de un monolito a EDA: Spotify ya tenía una infraestructura basada en Kafka, retirada en febrero de 2017. Relaciono el rediseño con la migración a Google Cloud y la decisión de delegar mensajería y almacenamiento en servicios gestionados. La compatibilidad inicial de las interfaces permitió ejecutar ambos sistemas en paralelo y comparar la integridad de los datos \cite{spotify2019}.
+
+\apartado{3. Beneficios}
+Destaco el aislamiento: un flujo ruidoso o bloqueado no detiene la entrega de los demás. La separación permite asignar prioridades y objetivos de entrega por tipo. Como evidencia de capacidad, comparo los 100\,000 millones de eventos diarios de abril de 2017 con los 500\,000 millones del primer trimestre de 2019 \cite{spotify2019}; no atribuyo ese crecimiento exclusivamente a Pub/Sub ni lo confundo con una medición experimental propia.
+
+\apartado{4. Desafíos y respuestas}
+Encuentro límites concretos: las bibliotecas iniciales de Pub/Sub no cubrían sus necesidades, por lo que Spotify creó clientes propios y después adoptó los oficiales \cite{spotify2019}. En la evolución documentada en 2021, los reenvíos desde clientes redujeron pérdidas, pero introdujeron duplicados; la respuesta combinó identificadores de evento y deduplicación en Dataflow con una ventana de varias semanas \cite{spotify2021}. Para interpretar estos riesgos, tomo como marco la distinción académica entre consistencia de datos, procesos y evolución \cite{bacao2026}. Complemento ese marco con el estudio exploratorio sobre la brecha entre academia e industria en EDA \cite{trabelsi2023}, sin atribuirle resultados que no he contrastado en su texto completo.
+
+\apartado{5. Aplicación a CLAB y experiencia personal}
+En CLAB propondría eventos de reserva confirmada, cancelación y bloqueo para desacoplar notificaciones y auditoría. Mantendría la validación de disponibilidad y la confirmación dentro de una transacción de PostgreSQL: no aceptaría que una notificación tardía decidiera si existe una reserva. Exigiría identificadores y consumidores idempotentes antes de habilitar reintentos. No copiaría la escala ni la infraestructura completa de Spotify sin justificar sus costes. Como usuario, he escuchado canciones completas en Spotify; relaciono esa experiencia con \texttt{EndSong}, que la fuente identifica como evento al finalizar la escucha y como insumo para regalías y métricas de usuarios \cite{spotify2019}. No he inspeccionado el tráfico de mi sesión.
+
+\begin{center}
+\includegraphics[width=0.64\linewidth]{capturas/cap1-endsong-event.png}\\[-1pt]
+{\scriptsize Mi captura anotada de la fuente principal: identificación de \texttt{EndSong} \cite{spotify2019}.}
+\end{center}
+\textbf{Uso de IA.} Utilicé ChatGPT para apoyar la búsqueda, el contraste de fuentes, la redacción y la preparación de LaTeX. Aporté el contexto de CLAB, mi experiencia con Spotify y las capturas con mis anotaciones.
+
+\clearpage
+\printbibliography[title={Referencias}]
+\end{document}
